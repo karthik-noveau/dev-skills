@@ -1,6 +1,6 @@
 ---
 name: dev-explain
-description: Explain how a specific flow or part of a codebase works - "how does login work", "where is X handled", "walk me through the scan flow" - with a Mermaid diagram, the key files, a numbered step-by-step walk-through with file:line links, and gotchas. Use for codebase explanations, onboarding, or understanding code before changing it.
+description: Explain how a specific flow or part of a codebase works - "how does login work", "where is X handled", "walk me through the scan flow" - with the interactive flow diagram page from /dev-flow-diagram, the key files, a numbered step-by-step walk-through with file:line links, and gotchas. Use for codebase explanations, onboarding, or understanding code before changing it.
 ---
 
 # Explain Flow
@@ -18,7 +18,7 @@ Find the entry point (route, page, command, job, or event handler), then follow 
 ## 3. Output
 
 1. **In one line:** what the flow does.
-2. **Diagram:** a Mermaid `sequenceDiagram` for request/response flows, or a `flowchart` for branching logic. Use real module and function names, and keep it under about 20 nodes.
+2. **Diagram:** draw the flow as the interactive page from the **dev-flow-diagram** skill. Follow its data format and render with its `render.mjs`; use one layer per place the code runs, real module and function names, `file:line` in each step's `run`, and the gotchas as `fail` entries and Q&A. Save the data and the page as `.dev-flow/explain/<flow>-data.js` and `<flow>.html` (or under `docs/flows/` when the user wants it kept), and give the user the path. For a quick question that needs no page, a short step list is enough.
 3. **Key files:**
 
    | File | Role |

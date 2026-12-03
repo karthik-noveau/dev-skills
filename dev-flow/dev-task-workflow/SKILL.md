@@ -16,9 +16,9 @@ Take one task from description to a reviewed PR. Every step is also its own skil
 
 ## 1. Plan
 
-1. Run the **dev-flow-diagram** skill → `flow.md`.
+1. Run the **dev-flow-diagram** skill → `flow.html` (with `flow-data.js` and `flow.md`).
 2. Run the **dev-test-scenarios** skill → `test-scenarios.md`.
-3. **Checkpoint:** show the diagram and the scenario table, then ask the user to approve or adjust them. Wait for the answer.
+3. **Checkpoint:** give the path of `flow.html` (open it with `open`), show the step list from `flow.md` and the scenario table, then ask the user to approve or adjust them. Wait for the answer.
 
 ## 2. Build
 
@@ -33,7 +33,7 @@ Implement the task with the approved scenarios as the acceptance criteria. Write
 
 ## 4. PR
 
-**Checkpoint:** show a summary of the change, test results, and any open items. Ask whether to push and open the PR. Only after a yes, push and run `gh pr create` with a description built from `task.md`, `flow.md`, and `test-scenarios.md`. Never merge.
+**Checkpoint:** show a summary of the change, test results, and any open items. Ask whether to push and open the PR. Only after a yes, push and run `gh pr create` with a description built from `task.md`, `flow.md`, and `test-scenarios.md`. Do not commit `flow.html`; mention that it can be shared on request. Never merge.
 
 ## 5. PR comments loop
 
