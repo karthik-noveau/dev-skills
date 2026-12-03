@@ -1,0 +1,49 @@
+---
+name: dev-task-workflow
+description: Run the full task-to-PR workflow - flow diagram, test scenarios, build, fresh-session review, short summary, fix, fresh-session verify, PR, PR comments summary, fix comments, fresh-session verify. Use when asked to "run dev flow", "take this task end to end", or "do the full flow for <task>". Pauses for approval after test scenarios and before opening the PR.
+---
+
+# Dev Flow
+
+Take one task from description to a reviewed PR. Every step is also its own skill; this one only runs them in order and carries state between them.
+
+## 0. Set up
+
+1. Read the task from the argument, a ticket link, or the conversation. If there is no task, ask for one.
+2. Work on a feature branch. If on the default branch, create `<type>/<short-task-slug>` first.
+3. Create `.dev-flow/<branch>/` (replace `/` in the branch name with `-`), add `.dev-flow/` to `.git/info/exclude` if missing, and save the task text to `task.md`.
+4. If the folder already holds results, report which steps are done and continue from the first missing one instead of repeating finished work.
+
+## 1. Plan
+
+1. Run the **dev-flow-diagram** skill → `flow.md`.
+2. Run the **dev-test-scenarios** skill → `test-scenarios.md`.
+3. **Checkpoint:** show the diagram and the scenario table, then ask the user to approve or adjust them. Wait for the answer.
+
+## 2. Build
+
+Implement the task with the approved scenarios as the acceptance criteria. Write tests for every scenario marked automatable. Run the project's lint, type, and test scripts. Commit locally with a clear message.
+
+## 3. Review loop
+
+1. Run **dev-review** → `review.md`.
+2. Run **dev-review-short** → show the short list.
+3. If there are 🔴 or 🟡 items, run **dev-fix-review**, then **dev-verify-fixes**.
+4. If dev-verify-fixes reports ❌ items, run dev-fix-review on those items only, then verify again. Stop after 2 loops and report what is still open.
+
+## 4. PR
+
+**Checkpoint:** show a summary of the change, test results, and any open items. Ask whether to push and open the PR. Only after a yes, push and run `gh pr create` with a description built from `task.md`, `flow.md`, and `test-scenarios.md`. Never merge.
+
+## 5. PR comments loop
+
+Run this when the user says reviewers have commented, or when asked to continue.
+
+1. Run **dev-pr-comments** → show the list.
+2. Run **dev-fix-comments**.
+3. Run **dev-verify-comments**.
+4. Ask before pushing the fixes and posting the drafted replies.
+
+## Report
+
+End with one table: step, status (✅ done / ⏸ waiting / ❌ blocked), and output file. Then give the next action in one line.
