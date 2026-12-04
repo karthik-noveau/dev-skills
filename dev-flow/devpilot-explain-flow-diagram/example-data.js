@@ -1,4 +1,4 @@
-/* Example flow data: the /devpilot-run itself.
+/* Example flow data: the /devpilot-workflow itself.
    Render with:  node render.mjs example-data.js example.html
 
    Shape of every value is described in SKILL.md ("Data format"). Helpers available here:
@@ -35,8 +35,8 @@ const BADGE = { pr: ["pr", "Pushes"], wip: ["wip", "Fresh agent"], plan: ["plan"
 const N = {
   /* ---------- A · plan ---------- */
   A1: { n: "A1", l: "you", t: "Give the task", s: "One line, a ticket link, or a spec",
-    run: "Your prompt", io: ["An idea or ticket", "task.md in .dev-flow/<branch>/"], tech: ["/devpilot-run"],
-    steps: [{ t: "Start the flow", code: "/devpilot-run add retry to file upload" },
+    run: "Your prompt", io: ["An idea or ticket", "task.md in .dev-flow/<branch>/"], tech: ["/devpilot-workflow"],
+    steps: [{ t: "Start the flow", code: "/devpilot-workflow add retry to file upload" },
       { t: "Branch first", d: "On the default branch, Claude creates <type>/<slug> before writing anything." }],
     fail: ["No task given: Claude asks for one and does nothing else."] },
   A2: { n: "A2", l: "claude", t: "Draw the flow", s: "This page, for the task",

@@ -1,10 +1,10 @@
 # Dev Flow
 
-Small skills that each do one step of the task → PR workflow. Run any of them on its own, in any order, or run all of them with `/devpilot-run`.
+Small skills that each do one step of the task → PR workflow. Run any of them on its own, in any order, or run all of them with `/devpilot-workflow`.
 
 | Command | Step | Input when no argument is given |
 | --- | --- | --- |
-| `/devpilot-run <task>` | Runs every step below in order, pausing at two approval points | — |
+| `/devpilot-workflow <task>` | Runs every step below in order, pausing at two approval points | — |
 | `/devpilot-explain-flow-diagram` | Interactive flow diagram page of the complete flow | Task text, ticket, or the current diff |
 | `/devpilot-testcase-list` | Test cases covering happy, edge, and error paths | Saved flow, else the task or diff |
 | `/devpilot-change-review-summary` | Fresh-agent code review, shown as a short numbered 🔴 🟡 ⚪ list (also summarises a pasted or PR review) | Current branch vs. its base, plus uncommitted work |
