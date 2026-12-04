@@ -1,5 +1,6 @@
 ---
 name: devpilot-change-review-fix
+argument-hint: "[issue numbers or all]"
 description: Fix the findings from a code review - all of them, or only the numbers or severities the user picks - then re-run checks and record what changed per finding. Use when asked to "fix the review", "fix 1 and 3", "fix the red ones", or after /devpilot-change-review-summary.
 ---
 

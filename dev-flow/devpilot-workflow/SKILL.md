@@ -1,5 +1,6 @@
 ---
 name: devpilot-workflow
+argument-hint: "[what to build]"
 description: Run the full task-to-PR workflow - flow diagram, test scenarios, build, fresh-session review, short summary, fix, fresh-session verify, PR, PR comments summary, fix comments, fresh-session verify. Use when asked to "run dev flow", "take this task end to end", or "do the full flow for <task>". Pauses for approval after test scenarios and before opening the PR.
 ---
 

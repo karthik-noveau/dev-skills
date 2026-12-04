@@ -1,5 +1,6 @@
 ---
 name: devpilot-explain-flow-diagram
+argument-hint: "[flow, task or PR]"
 description: Draw the complete flow of a task, ticket, or existing change as an interactive flow diagram page - phases, step boxes coloured by layer, decision diamonds, parallel lanes, loops, a detail sheet per step, search, and Q&A - rendered from a data file with this skill's template. Use when asked for a flow diagram, "draw the flow", "show the complete flow", or before building a feature.
 ---
 

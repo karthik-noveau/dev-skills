@@ -1,5 +1,6 @@
 ---
 name: devpilot-change-verify-fixes
+argument-hint: "[issue numbers or all]"
 description: Verify review fixes in a fresh session - a new subagent checks each original finding against the fix diff, confirms it is really fixed, and looks for anything the fixes broke. Use when asked to "verify the fixes", "review the fixed errors", "check my fixes in a new session", or after /devpilot-change-review-fix.
 ---
 

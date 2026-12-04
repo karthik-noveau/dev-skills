@@ -1,5 +1,6 @@
 ---
 name: devpilot-change-review-summary
+argument-hint: "[PR number or branch]"
 description: Review code changes in a fresh session - a new subagent that sees only the diff, the code, and the goal, never the author's reasoning - then show the findings as a short, simple numbered list with severity, file:line, the problem in plain words, why it matters, and the fix. Also turns an existing review (pasted text, /code-review output, or a PR's review) into that list. Use when asked for a fresh review, an unbiased review, "review my changes", "review PR <n>", or "summarise the review".
 ---
 

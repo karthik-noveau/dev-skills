@@ -1,5 +1,6 @@
 ---
 name: devpilot-pr-comments-summary
+argument-hint: "[PR number]"
 description: Summarise a GitHub PR's review comments in short, simple language - one line per open comment with who asked, what it means, and what to do - grouped into To do, Discuss, and Done. Use when asked to "explain the PR comments simply", "what do reviewers want", "short PR comments", or before fixing review comments. Accepts a PR number; defaults to the current branch's PR.
 ---
 

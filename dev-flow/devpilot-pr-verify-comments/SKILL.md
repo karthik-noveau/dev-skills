@@ -1,5 +1,6 @@
 ---
 name: devpilot-pr-verify-comments
+argument-hint: "[PR number]"
 description: Verify PR comment fixes in a fresh session - a new subagent pairs each reviewer comment with the code change and decides whether the fix really answers it, and checks the fixes for new bugs. Use when asked to "verify the comment fixes", "review the fixed comments", "check comments in a new session", or after /devpilot-pr-comments-fix.
 ---
 

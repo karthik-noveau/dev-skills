@@ -1,5 +1,6 @@
 ---
 name: devpilot-pr-comments-fix
+argument-hint: "[comment numbers or all]"
 description: Fix the open review comments on the current PR - all of them, or the numbers the user picks - test each fix, commit locally, and draft a short reply per comment; push and post replies only after the user approves. Use when asked to "fix the PR comments", "fix comments 1 and 2", or after /devpilot-pr-comments-summary.
 ---
 
