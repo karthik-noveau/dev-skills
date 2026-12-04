@@ -1,6 +1,6 @@
 ---
-name: dev-fix-review
-description: Fix the findings from a code review - all of them, or only the numbers or severities the user picks - then re-run checks and record what changed per finding. Use when asked to "fix the review", "fix 1 and 3", "fix the red ones", or after /dev-review-short.
+name: devpilot-change-review-fix
+description: Fix the findings from a code review - all of them, or only the numbers or severities the user picks - then re-run checks and record what changed per finding. Use when asked to "fix the review", "fix 1 and 3", "fix the red ones", or after /devpilot-change-review-summary.
 ---
 
 # Fix Review
@@ -33,4 +33,4 @@ Save `.dev-flow/<branch>/fixes.md` with the commit before and after (`base..head
 
 Status: ✅ fixed, ⏭ skipped (with the reason), or ➖ no change needed.
 
-Show the table, then suggest `/dev-verify-fixes`.
+Show the table, then suggest `/devpilot-change-verify-fixes`.

@@ -1,4 +1,4 @@
-/* Example flow data: the /dev-task-workflow itself.
+/* Example flow data: the /devpilot-run itself.
    Render with:  node render.mjs example-data.js example.html
 
    Shape of every value is described in SKILL.md ("Data format"). Helpers available here:
@@ -18,7 +18,7 @@ const META = {
     ["plan", "a checkpoint that waits for you"],
     ["wip", "runs in a fresh agent"],
   ],
-  footer: "Example data shipped with /dev-flow-diagram. Replace it with your own flow.",
+  footer: "Example data shipped with /devpilot-explain-flow-diagram. Replace it with your own flow.",
 };
 
 const LAYER_DEF = {
@@ -35,18 +35,18 @@ const BADGE = { pr: ["pr", "Pushes"], wip: ["wip", "Fresh agent"], plan: ["plan"
 const N = {
   /* ---------- A · plan ---------- */
   A1: { n: "A1", l: "you", t: "Give the task", s: "One line, a ticket link, or a spec",
-    run: "Your prompt", io: ["An idea or ticket", "task.md in .dev-flow/<branch>/"], tech: ["/dev-task-workflow"],
-    steps: [{ t: "Start the flow", code: "/dev-task-workflow add retry to file upload" },
+    run: "Your prompt", io: ["An idea or ticket", "task.md in .dev-flow/<branch>/"], tech: ["/devpilot-run"],
+    steps: [{ t: "Start the flow", code: "/devpilot-run add retry to file upload" },
       { t: "Branch first", d: "On the default branch, Claude creates <type>/<slug> before writing anything." }],
     fail: ["No task given: Claude asks for one and does nothing else."] },
   A2: { n: "A2", l: "claude", t: "Draw the flow", s: "This page, for the task",
-    run: "/dev-flow-diagram", io: ["task.md and the code it touches", "flow-data.js and flow.html"], tech: ["render.mjs", "template.html"],
+    run: "/devpilot-explain-flow-diagram", io: ["task.md and the code it touches", "flow-data.js and flow.html"], tech: ["render.mjs", "template.html"],
     steps: [{ t: "Read the real code", d: "Entry points, callers and the data layer the task touches." },
       { t: "Write the data", d: "Steps, phases, decisions and lanes in flow-data.js." },
       { t: "Render and check", code: "node render.mjs flow-data.js flow.html" }],
     fail: ["render.mjs finds a step drawn but not defined: fix the data and render again."] },
   A3: { n: "A3", l: "claude", t: "List test scenarios", s: "Happy, edge and error cases",
-    run: "/dev-test-scenarios", io: ["flow-data.js", "test-scenarios.md"], tech: ["markdown table"],
+    run: "/devpilot-testcase-list", io: ["flow-data.js", "test-scenarios.md"], tech: ["markdown table"],
     steps: [{ t: "One scenario per branch", d: "Every decision and guard in the flow gets at least one row." },
       { t: "Cover each category", par: [["Input", "empty, max, wrong type"], ["Permissions", "wrong role, other user"], ["Failure", "timeout, 5xx, partial"]] }] },
   AD: { n: "AD", l: "you", t: "Approve the plan?", b: "plan",
@@ -68,18 +68,18 @@ const N = {
 
   /* ---------- C · review ---------- */
   C1: { n: "C1", l: "agent", t: "Fresh review", s: "Sees only the diff and the goal", b: "wip",
-    run: "/dev-review", io: ["Diff and task.md", "review.md"], tech: ["Agent tool"],
+    run: "/devpilot-change-review-summary", io: ["Diff and task.md", "review.md"], tech: ["Agent tool"],
     steps: [{ t: "Brief without opinions", d: "The agent gets the diff, the goal and the scenarios: never the author's reasoning." },
       { t: "Evidence only", d: "Each finding has a trigger, a consequence and a file:line." }] },
   C2: { n: "C2", l: "claude", t: "Make it short", s: "One line per issue",
-    run: "/dev-review-short", io: ["review.md", "review-short.md"], tech: ["🔴 🟡 ⚪"],
+    run: "/devpilot-change-review-summary", io: ["review.md", "review-short.md"], tech: ["🔴 🟡 ⚪"],
     steps: [{ t: "location — problem → impact → fix", code: "🔴 auth.ts:42 — expiry not checked → 500 → check before use" }] },
   CD: { n: "CD", l: "claude", t: "Any 🔴 or 🟡?", run: "From review-short.md", io: ["Short list", "Fix or move on"], steps: [{ t: "Count the must and should items" }] },
   C3: { n: "C3", l: "claude", t: "Fix the findings", s: "Root cause, with a test each",
-    run: "/dev-fix-review", io: ["review.md", "fixes.md and a commit"], tech: ["git"],
+    run: "/devpilot-change-review-fix", io: ["review.md", "fixes.md and a commit"], tech: ["git"],
     steps: [{ t: "Confirm, fix, test" }, { t: "Re-run lint, types and tests" }] },
   C4: { n: "C4", l: "agent", t: "Verify the fixes", s: "A new agent, the original findings", b: "wip",
-    run: "/dev-verify-fixes", io: ["Findings and the fix diff", "verify-fixes.md"], tech: ["Agent tool"],
+    run: "/devpilot-change-verify-fixes", io: ["Findings and the fix diff", "verify-fixes.md"], tech: ["Agent tool"],
     steps: [{ t: "Judge each finding", par: [["✅", "fixed"], ["⚠️", "partly"], ["❌", "not fixed"], ["🆕", "new bug"]] }] },
   CV: { n: "CV", l: "agent", t: "All ✅?", run: "verify-fixes.md", io: ["Verdicts", "Ready or loop"], steps: [{ t: "Read the verdicts" }] },
   C5: { n: "C5", l: "claude", t: "Report open items", s: "After 2 loops, stop and say what is left",
@@ -95,12 +95,12 @@ const N = {
 
   /* ---------- E · comments ---------- */
   E1: { n: "E1", l: "claude", t: "Explain the comments", s: "What each reviewer means, and what to do",
-    run: "/dev-pr-comments", io: ["PR threads", "pr-comments.md"], tech: ["gh api graphql"],
+    run: "/devpilot-pr-comments-summary", io: ["PR threads", "pr-comments.md"], tech: ["gh api graphql"],
     steps: [{ t: "Sort into groups", par: [["To do", "change the code"], ["Discuss", "reply with a reason"], ["Done", "reply and resolve"]] }] },
   E2: { n: "E2", l: "claude", t: "Fix the comments", s: "And draft one reply each",
-    run: "/dev-fix-comments", io: ["pr-comments.md", "comment-fixes.md and a commit"], steps: [{ t: "Fix, test, commit locally" }, { t: "Draft the replies" }] },
+    run: "/devpilot-pr-comments-fix", io: ["pr-comments.md", "comment-fixes.md and a commit"], steps: [{ t: "Fix, test, commit locally" }, { t: "Draft the replies" }] },
   E3: { n: "E3", l: "agent", t: "Verify the comment fixes", b: "wip",
-    run: "/dev-verify-comments", io: ["Reviewer text and the fix diff", "verify-comments.md"], tech: ["Agent tool"],
+    run: "/devpilot-pr-verify-comments", io: ["Reviewer text and the fix diff", "verify-comments.md"], tech: ["Agent tool"],
     steps: [{ t: "Would the reviewer accept it?", d: "Judged from the reviewer's own words, not the fixer's notes." }] },
   ED: { n: "ED", l: "you", t: "Push and post replies?", b: "plan",
     run: "Checkpoint in the chat", io: ["Fixes and drafted replies", "Your yes or no"], steps: [{ t: "Read the replies before they go out" }] },

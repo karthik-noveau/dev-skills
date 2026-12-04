@@ -1,5 +1,5 @@
 ---
-name: dev-pr-comments
+name: devpilot-pr-comments-summary
 description: Summarise a GitHub PR's review comments in short, simple language - one line per open comment with who asked, what it means, and what to do - grouped into To do, Discuss, and Done. Use when asked to "explain the PR comments simply", "what do reviewers want", "short PR comments", or before fixing review comments. Accepts a PR number; defaults to the current branch's PR.
 ---
 
@@ -43,6 +43,6 @@ For each thread, read the code it points at. Decide what the reviewer actually w
 - Keep each line short and in plain words. Do not copy the reviewer's paragraph.
 - Leave out threads that are resolved and already answered.
 
-End with one line of counts, then suggest `/dev-fix-comments`.
+End with one line of counts, then suggest `/devpilot-pr-comments-fix`.
 
 Save to `.dev-flow/<branch>/pr-comments.md`, including each thread `id` and comment `databaseId` (needed to reply later).

@@ -1,5 +1,5 @@
 ---
-name: dev-task-workflow
+name: devpilot-run
 description: Run the full task-to-PR workflow - flow diagram, test scenarios, build, fresh-session review, short summary, fix, fresh-session verify, PR, PR comments summary, fix comments, fresh-session verify. Use when asked to "run dev flow", "take this task end to end", or "do the full flow for <task>". Pauses for approval after test scenarios and before opening the PR.
 ---
 
@@ -16,8 +16,8 @@ Take one task from description to a reviewed PR. Every step is also its own skil
 
 ## 1. Plan
 
-1. Run the **dev-flow-diagram** skill → `flow.html` (with `flow-data.js` and `flow.md`).
-2. Run the **dev-test-scenarios** skill → `test-scenarios.md`.
+1. Run the **devpilot-explain-flow-diagram** skill → `flow.html` (with `flow-data.js` and `flow.md`).
+2. Run the **devpilot-testcase-list** skill → `test-scenarios.md`.
 3. **Checkpoint:** give the path of `flow.html` (open it with `open`), show the step list from `flow.md` and the scenario table, then ask the user to approve or adjust them. Wait for the answer.
 
 ## 2. Build
@@ -26,10 +26,9 @@ Implement the task with the approved scenarios as the acceptance criteria. Write
 
 ## 3. Review loop
 
-1. Run **dev-review** → `review.md`.
-2. Run **dev-review-short** → show the short list.
-3. If there are 🔴 or 🟡 items, run **dev-fix-review**, then **dev-verify-fixes**.
-4. If dev-verify-fixes reports ❌ items, run dev-fix-review on those items only, then verify again. Stop after 2 loops and report what is still open.
+1. Run **devpilot-change-review-summary** → `review.md` and the short numbered list.
+2. If there are 🔴 or 🟡 items, run **devpilot-change-review-fix**, then **devpilot-change-verify-fixes**.
+3. If devpilot-change-verify-fixes reports ❌ items, run devpilot-change-review-fix on those items only, then verify again. Stop after 2 loops and report what is still open.
 
 ## 4. PR
 
@@ -39,9 +38,9 @@ Implement the task with the approved scenarios as the acceptance criteria. Write
 
 Run this when the user says reviewers have commented, or when asked to continue.
 
-1. Run **dev-pr-comments** → show the list.
-2. Run **dev-fix-comments**.
-3. Run **dev-verify-comments**.
+1. Run **devpilot-pr-comments-summary** → show the list.
+2. Run **devpilot-pr-comments-fix**.
+3. Run **devpilot-pr-verify-comments**.
 4. Ask before pushing the fixes and posting the drafted replies.
 
 ## Report

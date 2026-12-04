@@ -1,5 +1,5 @@
 ---
-name: dev-flow-diagram
+name: devpilot-explain-flow-diagram
 description: Draw the complete flow of a task, ticket, or existing change as an interactive flow diagram page - phases, step boxes coloured by layer, decision diamonds, parallel lanes, loops, a detail sheet per step, search, and Q&A - rendered from a data file with this skill's template. Use when asked for a flow diagram, "draw the flow", "show the complete flow", or before building a feature.
 ---
 
@@ -80,7 +80,7 @@ Rules:
 
 ```bash
 D=.dev-flow/<branch>        # create it and add .dev-flow/ to .git/info/exclude when missing
-node ~/.claude/skills/dev-flow-diagram/render.mjs $D/flow-data.js $D/flow.html
+node ~/.claude/skills/devpilot-explain-flow-diagram/render.mjs $D/flow-data.js $D/flow.html
 ```
 
 Fix every `✕` error and re-run until it prints `✓`. Read each `!` warning; a step that is never drawn is usually a mistake. Then open the page with `open $D/flow.html`. When browser tools are available, take a screenshot and check that there are no console errors.

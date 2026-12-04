@@ -1,5 +1,5 @@
 ---
-name: dev-test-scenarios
+name: devpilot-testcase-list
 description: List test case scenarios that cover the happy path, every edge case, and every error case for a task, flow, file, or diff, as a short table with expected results. Use when asked for test cases, test scenarios, edge cases, "what should I test", or before implementing or reviewing a change.
 ---
 

@@ -1,20 +1,19 @@
 # Dev Flow
 
-Small skills that each do one step of the task → PR workflow. Run any of them on its own, in any order, or run all of them with `/dev-task-workflow`.
+Small skills that each do one step of the task → PR workflow. Run any of them on its own, in any order, or run all of them with `/devpilot-run`.
 
 | Command | Step | Input when no argument is given |
 | --- | --- | --- |
-| `/dev-task-workflow <task>` | Runs every step below in order, pausing at two approval points | — |
-| `/dev-flow-diagram` | Interactive flow diagram page of the complete flow | Task text, ticket, or the current diff |
-| `/dev-test-scenarios` | Test cases covering happy, edge, and error paths | Saved flow, else the task or diff |
-| `/dev-review` | Code review by a fresh agent that sees only the code | Current branch vs. its base, plus uncommitted work |
-| `/dev-review-short` | Any review as a short 🔴 🟡 ⚪ list | Saved review, else runs `/dev-review` |
-| `/dev-fix-review` | Fixes the review findings and re-runs checks | Saved review |
-| `/dev-verify-fixes` | Fresh agent checks that every fix is correct and nothing new broke | Saved review + fix diff |
-| `/dev-pr-comments` | PR comments as a short "means / do" list | The current branch's PR |
-| `/dev-fix-comments` | Fixes PR comments and drafts a reply for each | Saved PR comments |
-| `/dev-verify-comments` | Fresh agent checks that each fix answers its comment | Saved comment fixes |
-| `/dev-explain <question>` | How a flow works in the codebase: the same diagram page, files, steps | — |
+| `/devpilot-run <task>` | Runs every step below in order, pausing at two approval points | — |
+| `/devpilot-explain-flow-diagram` | Interactive flow diagram page of the complete flow | Task text, ticket, or the current diff |
+| `/devpilot-testcase-list` | Test cases covering happy, edge, and error paths | Saved flow, else the task or diff |
+| `/devpilot-change-review-summary` | Fresh-agent code review, shown as a short numbered 🔴 🟡 ⚪ list (also summarises a pasted or PR review) | Current branch vs. its base, plus uncommitted work |
+| `/devpilot-change-review-fix` | Fixes the review findings and re-runs checks | Saved review |
+| `/devpilot-change-verify-fixes` | Fresh agent checks that every fix is correct and nothing new broke | Saved review + fix diff |
+| `/devpilot-pr-comments-summary` | PR comments as a short "means / do" list | The current branch's PR |
+| `/devpilot-pr-comments-fix` | Fixes PR comments and drafts a reply for each | Saved PR comments |
+| `/devpilot-pr-verify-comments` | Fresh agent checks that each fix answers its comment | Saved comment fixes |
+| `/devpilot-explain-short-text <question>` | How a flow works, very short and simple: what it does, the steps, key files, where to change it; no diagram | — |
 
 ## Shared state
 
@@ -23,24 +22,24 @@ Each step saves its result in the target repository under `.dev-flow/<branch>/`,
 ```text
 .dev-flow/<branch>/
 ├── task.md              # the task text
-├── flow-data.js         # /dev-flow-diagram  (source data)
-├── flow.html            # /dev-flow-diagram  (the page to open)
-├── flow.md              # /dev-flow-diagram  (text version)
-├── test-scenarios.md    # /dev-test-scenarios
-├── review.md            # /dev-review  (full)
-├── review-short.md      # /dev-review-short
-├── fixes.md             # /dev-fix-review
-├── verify-fixes.md      # /dev-verify-fixes
-├── pr-comments.md       # /dev-pr-comments
-├── comment-fixes.md     # /dev-fix-comments
-└── verify-comments.md   # /dev-verify-comments
+├── flow-data.js         # /devpilot-explain-flow-diagram  (source data)
+├── flow.html            # /devpilot-explain-flow-diagram  (the page to open)
+├── flow.md              # /devpilot-explain-flow-diagram  (text version)
+├── test-scenarios.md    # /devpilot-testcase-list
+├── review.md            # /devpilot-change-review-summary  (full)
+├── review-short.md      # /devpilot-change-review-summary
+├── fixes.md             # /devpilot-change-review-fix
+├── verify-fixes.md      # /devpilot-change-verify-fixes
+├── pr-comments.md       # /devpilot-pr-comments-summary
+├── comment-fixes.md     # /devpilot-pr-comments-fix
+└── verify-comments.md   # /devpilot-pr-verify-comments
 ```
 
 A step that finds no saved input works from the code, branch, or PR directly. The first step to create the folder adds `.dev-flow/` to `.git/info/exclude`, so it is never committed and the repository's `.gitignore` is untouched.
 
 ## The flow diagram page
 
-`/dev-flow-diagram` and `/dev-explain` draw the same interactive page: phases, step boxes coloured by layer, decision diamonds, parallel lanes, loops, a detail sheet for every step, search, and Q&A. The page lives in `dev-flow-diagram/`:
+`/devpilot-explain-flow-diagram` draws the interactive page: phases, step boxes coloured by layer, decision diamonds, parallel lanes, loops, a detail sheet for every step, search, and Q&A. The page lives in `devpilot-explain-flow-diagram/`:
 
 - `template.html` is the fixed page.
 - `render.mjs` checks a data file and renders it: `node render.mjs flow-data.js flow.html`.
