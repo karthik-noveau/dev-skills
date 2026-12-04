@@ -1,7 +1,7 @@
 ---
 name: devpilot-change-verify-fixes
 argument-hint: "[issue numbers or all]"
-description: Verify review fixes in a fresh session - a new subagent checks each original finding against the fix diff, confirms it is really fixed, and looks for anything the fixes broke. Use when asked to "verify the fixes", "review the fixed errors", "check my fixes in a new session", or after /devpilot-change-review-fix.
+description: Verify review fixes in a fresh session - a new subagent checks each original finding against the fix diff, confirms it is really fixed, and looks for anything the fixes broke. Use when asked to "verify the fixes", "review the fixed errors", "check my fixes in a new session", or after devpilot-change-review-fix.
 ---
 
 # Verify Fixes
@@ -10,14 +10,14 @@ Confirm with fresh eyes that each fix works and that nothing new broke.
 
 ## Input
 
-- Findings: `.dev-flow/<branch>/review.md`, else the review in this conversation.
+- Findings: `.devpilot/<branch>/review.md`, else the review in this conversation.
 - Fix range: the `base..head` in `fixes.md`. Without one, use the last commit, or uncommitted changes when present.
 
 If there are no findings to check against, say so, and run **devpilot-change-review-summary** on the fix range instead.
 
 ## Spawn the verifier
 
-Use the Agent tool (general-purpose). Give it the repository path, the fix range, and the list of original findings (location, trigger, expected behaviour) **without** the fixer's notes on how each was fixed.
+Start a fresh reviewer that has none of this conversation: in Claude Code, the Agent tool (general-purpose subagent); in Codex, a spawned sub-agent. If neither is available, tell the user to run this skill in a new session, and stop. Give it the repository path, the fix range, and the list of original findings (location, trigger, expected behaviour) **without** the fixer's notes on how each was fixed.
 
 Verifier instructions:
 
@@ -25,7 +25,7 @@ Verifier instructions:
 
 ## Output
 
-Save to `.dev-flow/<branch>/verify-fixes.md` and show it:
+Save to `.devpilot/<branch>/verify-fixes.md` and show it:
 
 ```
 ✅ 1 auth.ts:42 — expiry now checked; test added
@@ -34,4 +34,4 @@ Save to `.dev-flow/<branch>/verify-fixes.md` and show it:
 🆕 api.ts:95 — retry loop never stops on 4xx → stop on non-retryable status
 ```
 
-End with one line: `✅ n · ⚠️ n · ❌ n · 🆕 n — checks: …`. If anything is not ✅, suggest `/devpilot-change-review-fix` for those items.
+End with one line: `✅ n · ⚠️ n · ❌ n · 🆕 n — checks: …`. If anything is not ✅, suggest `devpilot-change-review-fix` for those items.

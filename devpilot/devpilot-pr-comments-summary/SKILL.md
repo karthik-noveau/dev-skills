@@ -44,6 +44,6 @@ For each thread, read the code it points at. Decide what the reviewer actually w
 - Keep each line short and in plain words. Do not copy the reviewer's paragraph.
 - Leave out threads that are resolved and already answered.
 
-End with one line of counts, then suggest `/devpilot-pr-comments-fix`.
+End with one line of counts, then suggest `devpilot-pr-comments-fix`.
 
-Save to `.dev-flow/<branch>/pr-comments.md`, including each thread `id` and comment `databaseId` (needed to reply later).
+Save to `.devpilot/<branch>/pr-comments.md`, including each thread `id` and comment `databaseId` (needed to reply later).

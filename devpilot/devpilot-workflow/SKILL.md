@@ -1,10 +1,10 @@
 ---
 name: devpilot-workflow
 argument-hint: "[what to build]"
-description: Run the full task-to-PR workflow - flow diagram, test scenarios, build, fresh-session review, short summary, fix, fresh-session verify, PR, PR comments summary, fix comments, fresh-session verify. Use when asked to "run dev flow", "take this task end to end", or "do the full flow for <task>". Pauses for approval after test scenarios and before opening the PR.
+description: Run the full task-to-PR workflow - flow diagram, test scenarios, build, fresh-session review, short summary, fix, fresh-session verify, PR, PR comments summary, fix comments, fresh-session verify. Use when asked to "run dev flow", "take this task end to end", or "do the full flow for this task". Pauses for approval after test scenarios and before opening the PR.
 ---
 
-# Dev Flow
+# Devpilot
 
 Take one task from description to a reviewed PR. Every step is also its own skill; this one only runs them in order and carries state between them.
 
@@ -12,7 +12,7 @@ Take one task from description to a reviewed PR. Every step is also its own skil
 
 1. Read the task from the argument, a ticket link, or the conversation. If there is no task, ask for one.
 2. Work on a feature branch. If on the default branch, create `<type>/<short-task-slug>` first.
-3. Create `.dev-flow/<branch>/` (replace `/` in the branch name with `-`), add `.dev-flow/` to `.git/info/exclude` if missing, and save the task text to `task.md`.
+3. Create `.devpilot/<branch>/` (replace `/` in the branch name with `-`), add `.devpilot/` to `.git/info/exclude` if missing, and save the task text to `task.md`.
 4. If the folder already holds results, report which steps are done and continue from the first missing one instead of repeating finished work.
 
 ## 1. Plan

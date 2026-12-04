@@ -1,7 +1,7 @@
 ---
 name: devpilot-pr-comments-fix
 argument-hint: "[comment numbers or all]"
-description: Fix the open review comments on the current PR - all of them, or the numbers the user picks - test each fix, commit locally, and draft a short reply per comment; push and post replies only after the user approves. Use when asked to "fix the PR comments", "fix comments 1 and 2", or after /devpilot-pr-comments-summary.
+description: Fix the open review comments on the current PR - all of them, or the numbers the user picks - test each fix, commit locally, and draft a short reply per comment; push and post replies only after the user approves. Use when asked to "fix the PR comments", "fix comments 1 and 2", or after devpilot-pr-comments-summary.
 ---
 
 # Fix Comments
@@ -10,7 +10,7 @@ Fix what reviewers asked for, and prepare a clear reply for each comment.
 
 ## Input
 
-`.dev-flow/<branch>/pr-comments.md`; if it is missing, run **devpilot-pr-comments-summary** first. With no argument, take every item under "To do". Accept "1,3" or "all".
+`.devpilot/<branch>/pr-comments.md`; if it is missing, run **devpilot-pr-comments-summary** first. With no argument, take every item under "To do". Accept "1,3" or "all".
 
 ## Fix
 
@@ -28,12 +28,12 @@ Write one short reply per comment, such as "Fixed in `<sha>`: added a lock so th
 
 ## Record and ask
 
-Save `.dev-flow/<branch>/comment-fixes.md` with the `base..head` range and this table:
+Save `.devpilot/<branch>/comment-fixes.md` with the `base..head` range and this table:
 
 | # | Reviewer | File:line | Comment (short) | Status | Change | Draft reply |
 | --- | --- | --- | --- | --- | --- | --- |
 
-Show the table. Suggest `/devpilot-pr-verify-comments`, then ask: **"Push and post these replies?"** Only after a yes:
+Show the table. Suggest `devpilot-pr-verify-comments`, then ask: **"Push and post these replies?"** Only after a yes:
 
 - `git push`
 - Reply in each thread: `gh api repos/<O>/<R>/pulls/<N>/comments/<databaseId>/replies -f body='…'`

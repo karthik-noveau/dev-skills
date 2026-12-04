@@ -1,7 +1,7 @@
 ---
 name: devpilot-change-review-fix
 argument-hint: "[issue numbers or all]"
-description: Fix the findings from a code review - all of them, or only the numbers or severities the user picks - then re-run checks and record what changed per finding. Use when asked to "fix the review", "fix 1 and 3", "fix the red ones", or after /devpilot-change-review-summary.
+description: Fix the findings from a code review - all of them, or only the numbers or severities the user picks - then re-run checks and record what changed per finding. Use when asked to "fix the review", "fix 1 and 3", "fix the red ones", or after devpilot-change-review-summary.
 ---
 
 # Fix Review
@@ -10,7 +10,7 @@ Fix review findings at the root, prove each fix, and record it for verification.
 
 ## Input
 
-`.dev-flow/<branch>/review.md` (and `review-short.md` for numbering), or the review in this conversation. With no argument, fix every 🔴 and 🟡 item. Accept "1,3", "red", or "all".
+`.devpilot/<branch>/review.md` (and `review-short.md` for numbering), or the review in this conversation. With no argument, fix every 🔴 and 🟡 item. Accept "1,3", "red", or "all".
 
 ## Fix
 
@@ -27,11 +27,11 @@ Commit locally, for example `fix: address review findings`. Do not push.
 
 ## Record
 
-Save `.dev-flow/<branch>/fixes.md` with the commit before and after (`base..head`) at the top and one row per finding:
+Save `.devpilot/<branch>/fixes.md` with the commit before and after (`base..head`) at the top and one row per finding:
 
 | # | Finding | Status | What changed | Test |
 | --- | --- | --- | --- | --- |
 
 Status: ✅ fixed, ⏭ skipped (with the reason), or ➖ no change needed.
 
-Show the table, then suggest `/devpilot-change-verify-fixes`.
+Show the table, then suggest `devpilot-change-verify-fixes`.

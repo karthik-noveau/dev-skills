@@ -26,7 +26,7 @@ const LAYER_DEF = {
   claude: { name: "Claude · main session", short: "Claude", color: ["#2766d1", "#7eaaf6"] },
   agent: { name: "Fresh agent", short: "Agent", color: ["#9c37a6", "#dd94ee"] },
   git: { name: "Git · GitHub", short: "Git", color: ["#0b8170", "#4fcdb8"] },
-  store: { name: ".dev-flow files", short: "Files", color: ["#3b7a26", "#91cf76"] },
+  store: { name: ".devpilot files", short: "Files", color: ["#3b7a26", "#91cf76"] },
 };
 
 const BADGE = { pr: ["pr", "Pushes"], wip: ["wip", "Fresh agent"], plan: ["plan", "Waits for you"] };
@@ -35,7 +35,7 @@ const BADGE = { pr: ["pr", "Pushes"], wip: ["wip", "Fresh agent"], plan: ["plan"
 const N = {
   /* ---------- A · plan ---------- */
   A1: { n: "A1", l: "you", t: "Give the task", s: "One line, a ticket link, or a spec",
-    run: "Your prompt", io: ["An idea or ticket", "task.md in .dev-flow/<branch>/"], tech: ["/devpilot-workflow"],
+    run: "Your prompt", io: ["An idea or ticket", "task.md in .devpilot/<branch>/"], tech: ["/devpilot-workflow"],
     steps: [{ t: "Start the flow", code: "/devpilot-workflow add retry to file upload" },
       { t: "Branch first", d: "On the default branch, Claude creates <type>/<slug> before writing anything." }],
     fail: ["No task given: Claude asks for one and does nothing else."] },
@@ -143,7 +143,7 @@ const FLOW = [
 const TOPICS = { flow: "End to end", review: "Reviews", safety: "What needs your yes" };
 const QA = [
   { topic: "flow", steps: ["A1", "AD"], q: "Can I run one step on its own?",
-    a: "<p>Yes. Every box is its own /dev- skill. Each reads what earlier steps saved in .dev-flow/&lt;branch&gt;/, or works from the code when nothing is saved.</p>" },
+    a: "<p>Yes. Every box is its own /dev- skill. Each reads what earlier steps saved in .devpilot/&lt;branch&gt;/, or works from the code when nothing is saved.</p>" },
   { topic: "review", steps: ["C1", "C4", "E3"], q: "Why a fresh agent for reviews?",
     a: "<p>An agent that wrote the code, or was told what to look for, tends to confirm it. A new agent with only the diff and the goal reads it cold.</p>",
     why: "It costs one more agent per review, in exchange for findings that are not anchored on the author's view." },

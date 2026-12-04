@@ -10,7 +10,7 @@ Produce a test scenario list that covers everything that can happen in the flow,
 
 ## Input
 
-Use the first that exists: the argument (task, file, PR number, or diff); `.dev-flow/<branch>/flow-data.js` (every decision lane and every `fail` entry needs a scenario) or `flow.md`; `task.md`; the current diff. Read the code involved: validation, branches, error handling, and data constraints. Each branch and each guard needs at least one scenario.
+Use the first that exists: the argument (task, file, PR number, or diff); `.devpilot/<branch>/flow-data.js` (every decision lane and every `fail` entry needs a scenario) or `flow.md`; `task.md`; the current diff. Read the code involved: validation, branches, error handling, and data constraints. Each branch and each guard needs at least one scenario.
 
 ## Cover each category that applies
 
@@ -30,7 +30,7 @@ Skip a category that cannot happen in this flow. Do not invent scenarios for it.
 
 ## Output
 
-Save to `.dev-flow/<branch>/test-scenarios.md`, and show it:
+Save to `.devpilot/<branch>/test-scenarios.md`, and show it:
 
 | # | Category | Scenario | Input / setup | Expected result | Priority | Auto? |
 | --- | --- | --- | --- | --- | --- | --- |

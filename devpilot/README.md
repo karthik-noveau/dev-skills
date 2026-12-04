@@ -1,4 +1,4 @@
-# Dev Flow
+# Devpilot
 
 Small skills that each do one step of the task → PR workflow. Run any of them on its own, in any order, or run all of them with `/devpilot-workflow`.
 
@@ -17,10 +17,10 @@ Small skills that each do one step of the task → PR workflow. Run any of them 
 
 ## Shared state
 
-Each step saves its result in the target repository under `.dev-flow/<branch>/`, so a later step can pick it up in any session:
+Each step saves its result in the target repository under `.devpilot/<branch>/`, so a later step can pick it up in any session:
 
 ```text
-.dev-flow/<branch>/
+.devpilot/<branch>/
 ├── task.md              # the task text
 ├── flow-data.js         # /devpilot-explain-flow-diagram  (source data)
 ├── flow.html            # /devpilot-explain-flow-diagram  (the page to open)
@@ -35,7 +35,7 @@ Each step saves its result in the target repository under `.dev-flow/<branch>/`,
 └── verify-comments.md   # /devpilot-pr-verify-comments
 ```
 
-A step that finds no saved input works from the code, branch, or PR directly. The first step to create the folder adds `.dev-flow/` to `.git/info/exclude`, so it is never committed and the repository's `.gitignore` is untouched.
+A step that finds no saved input works from the code, branch, or PR directly. The first step to create the folder adds `.devpilot/` to `.git/info/exclude`, so it is never committed and the repository's `.gitignore` is untouched.
 
 ## The flow diagram page
 
@@ -50,12 +50,24 @@ A step that finds no saved input works from the code, branch, or PR directly. Th
 - **Fresh session** means a new subagent given only the diff, files, and goal: never the author's reasoning or conclusions.
 - Short output: one line per item, with a file:line, plain words, and the fix.
 - Never merge a PR. Push, open a PR, or post PR replies only after the user says so.
-- Do not commit `.dev-flow/`.
+- Do not commit `.devpilot/`.
 
 ## Install
 
-Link each skill into the personal skills folder:
+The skills work in Claude Code and Codex. Link each one into the skills folder of the CLI you use (run from this repo's root):
 
 ```bash
-for d in dev-flow/*/; do ln -sfn "$PWD/${d%/}" ~/.claude/skills/"$(basename "$d")"; done
+# Claude Code (or your Claude profile's skills folder, if you use one)
+for d in devpilot/devpilot-*/; do ln -sfn "$PWD/${d%/}" ~/.claude/skills/"$(basename "$d")"; done
+
+# Codex
+for d in devpilot/devpilot-*/; do ln -sfn "$PWD/${d%/}" ~/.codex/skills/"$(basename "$d")"; done
 ```
+
+Start a new session after linking so the CLI loads them.
+
+| | Claude Code | Codex |
+| --- | --- | --- |
+| Run a skill | `/devpilot-workflow add login` | `$devpilot-workflow add login` |
+| Hint in the menu | `argument-hint` in `SKILL.md` | `agents/openai.yaml` |
+| Fresh reviewer (review and verify steps) | Agent tool subagent | spawned sub-agent |

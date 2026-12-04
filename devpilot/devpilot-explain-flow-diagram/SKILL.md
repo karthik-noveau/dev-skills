@@ -21,7 +21,7 @@ This skill's folder holds:
 Use the first that exists:
 
 1. The argument: task text, ticket link, file, PR number, or a part of the codebase.
-2. `.dev-flow/<branch>/task.md`.
+2. `.devpilot/<branch>/task.md`.
 3. The current branch's diff against its base.
 
 Read the real code the flow passes through: entry points, routes, services, data layer, and external calls. Name real modules, endpoints, and commands. Do not guess from file names.
@@ -79,9 +79,11 @@ Rules:
 
 ## 4. Render and check
 
+`SKILL_DIR` is the folder this SKILL.md was loaded from (Claude Code and Codex each read skills from their own skills folder).
+
 ```bash
-D=.dev-flow/<branch>        # create it and add .dev-flow/ to .git/info/exclude when missing
-node ~/.claude/skills/devpilot-explain-flow-diagram/render.mjs $D/flow-data.js $D/flow.html
+D=.devpilot/<branch>        # create it and add .devpilot/ to .git/info/exclude when missing
+node "$SKILL_DIR/render.mjs" $D/flow-data.js $D/flow.html
 ```
 
 Fix every `✕` error and re-run until it prints `✓`. Read each `!` warning; a step that is never drawn is usually a mistake. Then open the page with `open $D/flow.html`. When browser tools are available, take a screenshot and check that there are no console errors.
@@ -90,7 +92,7 @@ When the user names a different place, such as `docs/flows/<name>.html`, write t
 
 ## 5. Output
 
-Save these files in `.dev-flow/<branch>/`:
+Save these files in `.devpilot/<branch>/`:
 
 | File | Contents |
 | --- | --- |

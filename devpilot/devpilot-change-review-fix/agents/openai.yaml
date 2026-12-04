@@ -1,0 +1,4 @@
+interface:
+  display_name: "Devpilot: Fix review"
+  short_description: "Fix the review issues you pick"
+  default_prompt: "Use $devpilot-change-review-fix for issues: [issue numbers or all]"

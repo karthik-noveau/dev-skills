@@ -1,0 +1,4 @@
+interface:
+  display_name: "Devpilot: Explain flow diagram"
+  short_description: "Draw a flow as an interactive diagram page"
+  default_prompt: "Use $devpilot-explain-flow-diagram for: [flow, task or PR]"

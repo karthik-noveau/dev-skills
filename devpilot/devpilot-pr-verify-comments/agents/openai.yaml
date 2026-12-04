@@ -1,0 +1,4 @@
+interface:
+  display_name: "Devpilot: Verify PR comments"
+  short_description: "Fresh check that each comment is answered"
+  default_prompt: "Use $devpilot-pr-verify-comments for PR: [PR number]"

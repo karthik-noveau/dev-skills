@@ -1,0 +1,4 @@
+interface:
+  display_name: "Devpilot: Review + summary"
+  short_description: "Fresh review of a change as a short list"
+  default_prompt: "Use $devpilot-change-review-summary on: [PR number or branch]"

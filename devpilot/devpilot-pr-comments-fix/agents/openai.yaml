@@ -1,0 +1,4 @@
+interface:
+  display_name: "Devpilot: Fix PR comments"
+  short_description: "Fix PR comments and draft the replies"
+  default_prompt: "Use $devpilot-pr-comments-fix for comments: [comment numbers or all]"

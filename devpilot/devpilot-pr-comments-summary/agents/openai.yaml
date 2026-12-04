@@ -1,0 +1,4 @@
+interface:
+  display_name: "Devpilot: PR comments summary"
+  short_description: "PR reviewer comments in plain words"
+  default_prompt: "Use $devpilot-pr-comments-summary for PR: [PR number]"

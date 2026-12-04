@@ -1,0 +1,4 @@
+interface:
+  display_name: "Devpilot: Verify fixes"
+  short_description: "Fresh check that the review fixes work"
+  default_prompt: "Use $devpilot-change-verify-fixes for issues: [issue numbers or all]"

@@ -1,7 +1,7 @@
 ---
 name: devpilot-pr-verify-comments
 argument-hint: "[PR number]"
-description: Verify PR comment fixes in a fresh session - a new subagent pairs each reviewer comment with the code change and decides whether the fix really answers it, and checks the fixes for new bugs. Use when asked to "verify the comment fixes", "review the fixed comments", "check comments in a new session", or after /devpilot-pr-comments-fix.
+description: Verify PR comment fixes in a fresh session - a new subagent pairs each reviewer comment with the code change and decides whether the fix really answers it, and checks the fixes for new bugs. Use when asked to "verify the comment fixes", "review the fixed comments", "check comments in a new session", or after devpilot-pr-comments-fix.
 ---
 
 # Verify Comments
@@ -10,12 +10,12 @@ Check with fresh eyes that each reviewer would accept the fix.
 
 ## Input
 
-- `.dev-flow/<branch>/comment-fixes.md`: the comments and the `base..head` range.
+- `.devpilot/<branch>/comment-fixes.md`: the comments and the `base..head` range.
 - If it is missing: the PR's open threads (as in **devpilot-pr-comments-summary**) and the commits since the last review.
 
 ## Spawn the verifier
 
-Use the Agent tool (general-purpose). Give it the repository path, the fix range, and each comment's **original reviewer text** and file:line. Do not give it the fixer's notes or draft replies.
+Start a fresh reviewer that has none of this conversation: in Claude Code, the Agent tool (general-purpose subagent); in Codex, a spawned sub-agent. If neither is available, tell the user to run this skill in a new session, and stop. Give it the repository path, the fix range, and each comment's **original reviewer text** and file:line. Do not give it the fixer's notes or draft replies.
 
 Verifier instructions:
 
@@ -25,7 +25,7 @@ Give the 💬 reasons to the verifier only after it has judged the code.
 
 ## Output
 
-Save to `.dev-flow/<branch>/verify-comments.md` and show it:
+Save to `.devpilot/<branch>/verify-comments.md` and show it:
 
 ```
 ✅ 1 @alice scan.ts:42 — lock added, test covers double run
@@ -33,4 +33,4 @@ Save to `.dev-flow/<branch>/verify-comments.md` and show it:
 🆕 scan.ts:50 — lock never released on error → release in finally
 ```
 
-End with one line of counts. If everything is ✅, say the PR is ready for the reviewers' re-review (never merge). Otherwise suggest `/devpilot-pr-comments-fix` for the open items.
+End with one line of counts. If everything is ✅, say the PR is ready for the reviewers' re-review (never merge). Otherwise suggest `devpilot-pr-comments-fix` for the open items.

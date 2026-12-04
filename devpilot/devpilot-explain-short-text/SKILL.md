@@ -14,7 +14,7 @@ Take the flow from the argument ("login", "the scan", a file, a PR number). With
 
 ## 2. Read the real code
 
-Start where the flow begins (a button, route, command, or job) and follow the calls to where it ends (saved data, an external service, or the reply). Read the code; never guess from names. For a big search, use an Explore agent and keep only its conclusion.
+Start where the flow begins (a button, route, command, or job) and follow the calls to where it ends (saved data, an external service, or the reply). Read the code; never guess from names. For a big search, use a search subagent if your CLI has one, and keep only its conclusion.
 
 ## 3. Answer in this shape
 

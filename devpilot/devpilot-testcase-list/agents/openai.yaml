@@ -1,0 +1,4 @@
+interface:
+  display_name: "Devpilot: Test case list"
+  short_description: "List happy, edge and error test cases"
+  default_prompt: "Use $devpilot-testcase-list for: [task, file or PR]"
