@@ -8,6 +8,8 @@ description: Draw the complete flow of a task, ticket, or existing change as an 
 
 Draw the complete flow of a task as one interactive page: every step, every decision and its branches, the parallel work, the loops, and the ways each step fails. The page format is fixed. You write only the data.
 
+Live example of a finished page: https://devpilot-explain-flow-diagram.netlify.app
+
 This skill's folder holds:
 
 | File | Use |

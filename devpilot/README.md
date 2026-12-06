@@ -44,6 +44,7 @@ A step that finds no saved input works from the code, branch, or PR directly. Th
 - `template.html` is the fixed page.
 - `render.mjs` checks a data file and renders it: `node render.mjs flow-data.js flow.html`.
 - `example-data.js` is a full example that draws this workflow.
+- Live example of a finished page: https://devpilot-explain-flow-diagram.netlify.app
 
 ## Rules every step follows
 
