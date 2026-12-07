@@ -54,4 +54,4 @@ Then one numbered line per issue, most severe first:
 - Pattern: **type location — problem → impact → fix**, in plain words, under about 25 words.
 - Number every line, so the user can say "fix 1 and 3".
 
-End with `🔴 n · 🟡 n · ⚪ n`, then the next step: `devpilot-change-review-fix` to fix them, or `devpilot-explain-flow-diagram` to draw the flow.
+End with `🔴 n · 🟡 n · ⚪ n`, then the next step: `devpilot-change-review-fix` to fix them, or `devpilot-flow-explain-diagram` to draw the flow.

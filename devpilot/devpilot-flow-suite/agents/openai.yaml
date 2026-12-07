@@ -1,4 +1,4 @@
 interface:
   display_name: "Devpilot: Workflow"
   short_description: "Take a task from plan to a reviewed PR"
-  default_prompt: "Use $devpilot-workflow for: [what to build]"
+  default_prompt: "Use $devpilot-flow-suite for: [what to build]"

@@ -1,4 +1,4 @@
 interface:
   display_name: "Devpilot: Explain short text"
   short_description: "Explain how code works, short and simple"
-  default_prompt: "Use $devpilot-explain-short-text to explain: [what to explain]"
+  default_prompt: "Use $devpilot-flow-explain-simple to explain: [what to explain]"

@@ -1,4 +1,4 @@
-/* Example flow data: the /devpilot-workflow itself.
+/* Example flow data: the /devpilot-flow-suite itself.
    Render with:  node render.mjs example-data.js example.html
 
    Shape of every value is described in SKILL.md ("Data format"). Helpers available here:
@@ -18,7 +18,7 @@ const META = {
     ["plan", "a checkpoint that waits for you"],
     ["wip", "runs in a fresh agent"],
   ],
-  footer: "Example data shipped with /devpilot-explain-flow-diagram. Replace it with your own flow.",
+  footer: "Example data shipped with /devpilot-flow-explain-diagram. Replace it with your own flow.",
 };
 
 const LAYER_DEF = {
@@ -35,18 +35,18 @@ const BADGE = { pr: ["pr", "Pushes"], wip: ["wip", "Fresh agent"], plan: ["plan"
 const N = {
   /* ---------- A · plan ---------- */
   A1: { n: "A1", l: "you", t: "Give the task", s: "One line, a ticket link, or a spec",
-    run: "Your prompt", io: ["An idea or ticket", "task.md in .devpilot/<branch>/"], tech: ["/devpilot-workflow"],
-    steps: [{ t: "Start the flow", code: "/devpilot-workflow add retry to file upload" },
+    run: "Your prompt", io: ["An idea or ticket", "task.md in .devpilot/<branch>/"], tech: ["/devpilot-flow-suite"],
+    steps: [{ t: "Start the flow", code: "/devpilot-flow-suite add retry to file upload" },
       { t: "Branch first", d: "On the default branch, Claude creates <type>/<slug> before writing anything." }],
     fail: ["No task given: Claude asks for one and does nothing else."] },
   A2: { n: "A2", l: "claude", t: "Draw the flow", s: "This page, for the task",
-    run: "/devpilot-explain-flow-diagram", io: ["task.md and the code it touches", "flow-data.js and flow.html"], tech: ["render.mjs", "template.html"],
+    run: "/devpilot-flow-explain-diagram", io: ["task.md and the code it touches", "flow-data.js and flow.html"], tech: ["render.mjs", "template.html"],
     steps: [{ t: "Read the real code", d: "Entry points, callers and the data layer the task touches." },
       { t: "Write the data", d: "Steps, phases, decisions and lanes in flow-data.js." },
       { t: "Render and check", code: "node render.mjs flow-data.js flow.html" }],
     fail: ["render.mjs finds a step drawn but not defined: fix the data and render again."] },
   A3: { n: "A3", l: "claude", t: "List test scenarios", s: "Happy, edge and error cases",
-    run: "/devpilot-testcase-list", io: ["flow-data.js", "test-scenarios.md"], tech: ["markdown table"],
+    run: "/devpilot-flow-testcase-list", io: ["flow-data.js", "test-scenarios.md"], tech: ["markdown table"],
     steps: [{ t: "One scenario per branch", d: "Every decision and guard in the flow gets at least one row." },
       { t: "Cover each category", par: [["Input", "empty, max, wrong type"], ["Permissions", "wrong role, other user"], ["Failure", "timeout, 5xx, partial"]] }] },
   AD: { n: "AD", l: "you", t: "Approve the plan?", b: "plan",

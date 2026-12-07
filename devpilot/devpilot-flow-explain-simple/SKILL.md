@@ -1,5 +1,5 @@
 ---
-name: devpilot-explain-short-text
+name: devpilot-flow-explain-simple
 argument-hint: "[what to explain]"
 description: Explain how a flow or part of a codebase works in a very short, simple answer anyone can follow in under a minute - what it does, how it runs step by step, and where to change it - with no diagram. Use when asked "how does X work", "where is X handled", "explain this flow quickly", or to understand code before changing it.
 ---

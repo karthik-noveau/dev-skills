@@ -1,20 +1,20 @@
 # Devpilot
 
-Small skills that each do one step of the task → PR workflow. Run any of them on its own, in any order, or run all of them with `/devpilot-workflow`.
+Small skills that each do one step of the task → PR workflow. Run any of them on its own, in any order, or run all of them with `/devpilot-flow-suite`.
 
 | Command | Step | Input when no argument is given |
 | --- | --- | --- |
-| `/devpilot-workflow <task>` | Runs every step below in order, pausing at two approval points | — |
-| `/devpilot-explain-flow-diagram` | Interactive flow diagram page of the complete flow | Task text, ticket, or the current diff |
-| `/devpilot-testcase-list` | Test cases covering happy, edge, and error paths | Saved flow, else the task or diff |
+| `/devpilot-flow-suite <task>` | Runs every step below in order, pausing at two approval points | — |
+| `/devpilot-flow-explain-diagram` | Interactive flow diagram page of the complete flow | Task text, ticket, or the current diff |
+| `/devpilot-flow-explain-simple <question>` | How a flow works, very short and simple: what it does, the steps, key files, where to change it; no diagram | — |
+| `/devpilot-flow-review-gaps <flow>` | Fresh-agent review of one whole flow (not a diff) for bugs and gaps, as a short numbered list | Saved flow, else asks which flow |
+| `/devpilot-flow-testcase-list` | Test cases covering happy, edge, and error paths | Saved flow, else the task or diff |
 | `/devpilot-change-review-summary` | Fresh-agent code review, shown as a short numbered 🔴 🟡 ⚪ list (also summarises a pasted or PR review) | Current branch vs. its base, plus uncommitted work |
 | `/devpilot-change-review-fix` | Fixes the review findings and re-runs checks | Saved review |
 | `/devpilot-change-verify-fixes` | Fresh agent checks that every fix is correct and nothing new broke | Saved review + fix diff |
 | `/devpilot-pr-comments-summary` | PR comments as a short "means / do" list | The current branch's PR |
 | `/devpilot-pr-comments-fix` | Fixes PR comments and drafts a reply for each | Saved PR comments |
 | `/devpilot-pr-verify-comments` | Fresh agent checks that each fix answers its comment | Saved comment fixes |
-| `/devpilot-explain-short-text <question>` | How a flow works, very short and simple: what it does, the steps, key files, where to change it; no diagram | — |
-| `/devpilot-flow-review-gaps <flow>` | Fresh-agent review of one whole flow (not a diff) for bugs and gaps, as a short numbered list | Saved flow, else asks which flow |
 
 ## Shared state
 
@@ -23,10 +23,10 @@ Each step saves its result in the target repository under `.devpilot/<branch>/`,
 ```text
 .devpilot/<branch>/
 ├── task.md              # the task text
-├── flow-data.js         # /devpilot-explain-flow-diagram  (source data)
-├── flow.html            # /devpilot-explain-flow-diagram  (the page to open)
-├── flow.md              # /devpilot-explain-flow-diagram  (text version)
-├── test-scenarios.md    # /devpilot-testcase-list
+├── flow-data.js         # /devpilot-flow-explain-diagram  (source data)
+├── flow.html            # /devpilot-flow-explain-diagram  (the page to open)
+├── flow.md              # /devpilot-flow-explain-diagram  (text version)
+├── test-scenarios.md    # /devpilot-flow-testcase-list
 ├── flow-review.md       # /devpilot-flow-review-gaps
 ├── review.md            # /devpilot-change-review-summary  (full)
 ├── review-short.md      # /devpilot-change-review-summary
@@ -41,7 +41,7 @@ A step that finds no saved input works from the code, branch, or PR directly. Th
 
 ## The flow diagram page
 
-`/devpilot-explain-flow-diagram` draws the interactive page: phases, step boxes coloured by layer, decision diamonds, parallel lanes, loops, a detail sheet for every step, search, and Q&A. The page lives in `devpilot-explain-flow-diagram/`:
+`/devpilot-flow-explain-diagram` draws the interactive page: phases, step boxes coloured by layer, decision diamonds, parallel lanes, loops, a detail sheet for every step, search, and Q&A. The page lives in `devpilot-flow-explain-diagram/`:
 
 - `template.html` is the fixed page.
 - `render.mjs` checks a data file and renders it: `node render.mjs flow-data.js flow.html`.
@@ -71,6 +71,6 @@ Start a new session after linking so the CLI loads them.
 
 | | Claude Code | Codex |
 | --- | --- | --- |
-| Run a skill | `/devpilot-workflow add login` | `$devpilot-workflow add login` |
+| Run a skill | `/devpilot-flow-suite add login` | `$devpilot-flow-suite add login` |
 | Hint in the menu | `argument-hint` in `SKILL.md` | `agents/openai.yaml` |
 | Fresh reviewer (review and verify steps) | Agent tool subagent | spawned sub-agent |

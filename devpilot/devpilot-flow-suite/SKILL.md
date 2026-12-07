@@ -1,5 +1,5 @@
 ---
-name: devpilot-workflow
+name: devpilot-flow-suite
 argument-hint: "[what to build]"
 description: Run the full task-to-PR workflow - flow diagram, test scenarios, build, fresh-session review, short summary, fix, fresh-session verify, PR, PR comments summary, fix comments, fresh-session verify. Use when asked to "run dev flow", "take this task end to end", or "do the full flow for this task". Pauses for approval after test scenarios and before opening the PR.
 ---
@@ -17,8 +17,8 @@ Take one task from description to a reviewed PR. Every step is also its own skil
 
 ## 1. Plan
 
-1. Run the **devpilot-explain-flow-diagram** skill → `flow.html` (with `flow-data.js` and `flow.md`).
-2. Run the **devpilot-testcase-list** skill → `test-scenarios.md`.
+1. Run the **devpilot-flow-explain-diagram** skill → `flow.html` (with `flow-data.js` and `flow.md`).
+2. Run the **devpilot-flow-testcase-list** skill → `test-scenarios.md`.
 3. **Checkpoint:** give the path of `flow.html` (open it with `open`), show the step list from `flow.md` and the scenario table, then ask the user to approve or adjust them. Wait for the answer.
 
 ## 2. Build
