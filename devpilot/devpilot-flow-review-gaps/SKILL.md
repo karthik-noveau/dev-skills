@@ -42,16 +42,30 @@ Spot-check each finding against the code. Drop any that do not hold up, and say 
 
 First the traced path in one line: `entry → step → step → end` (3–8 hops).
 
-Then one numbered line per issue, most severe first:
+Then one numbered block per issue, most severe first:
 
 ```
-1. 🔴 bug  api/pay.ts:42 — Second click sends a second charge → customer pays twice → disable the button and use an idempotency key
-2. 🟡 gap  jobs/sync.ts:88 — Timeout not handled → order stays "pending" forever → mark failed after 30 s and show retry
-3. ⚪ untested  pay.test.ts — No test for a declined card → add one
+1. 🔴 Bug · api/pay.ts:42
+   Issue:        A second click sends a second charge.
+   When:         The user double-clicks Pay on a slow network.
+   Impact:       The customer pays twice.
+   Proposed fix: Disable the button while paying and send an idempotency key.
+
+2. 🟡 Gap · jobs/sync.ts:88
+   Issue:        A timeout from the bank is not handled.
+   When:         The bank does not answer within 30 s.
+   Impact:       The order stays "pending" forever.
+   Proposed fix: Mark the order failed after 30 s and show a Retry button.
+
+3. ⚪ Untested · pay.test.ts
+   Issue:        No test for a declined card.
+   Proposed fix: Add a test that a declined card shows the error and saves nothing.
 ```
 
 - 🔴 must fix (Blocker/Required), 🟡 should fix, ⚪ nit or missing test.
-- Pattern: **type location — problem → impact → fix**, in plain words, under about 25 words.
-- Number every line, so the user can say "fix 1 and 3".
+- Type is one of Bug, Gap, Mismatch, Untested.
+- Each field is one short, plain sentence. `When` and `Impact` may be left out for ⚪ items.
+- The proposed fix names what to change and where, not just "handle it".
+- Number every block, so the user can say "fix 1 and 3".
 
 End with `🔴 n · 🟡 n · ⚪ n`, then the next step: `devpilot-change-review-fix` to fix them, or `devpilot-flow-explain-diagram` to draw the flow.
