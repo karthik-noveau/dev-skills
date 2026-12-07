@@ -10,7 +10,7 @@ Fix review findings at the root, prove each fix, and record it for verification.
 
 ## Input
 
-`.devpilot/<branch>/review.md` (and `review-short.md` for numbering), or the review in this conversation. With no argument, fix every 🔴 and 🟡 item. Accept "1,3", "red", or "all".
+`.devpilot/<branch>/review.md` (and `review-short.md` for numbering), `.devpilot/<branch>/flow-review.md` when fixing a flow review, or the review in this conversation. With no argument, fix every 🔴 and 🟡 item. Accept "1,3", "red", or "all".
 
 ## Fix
 

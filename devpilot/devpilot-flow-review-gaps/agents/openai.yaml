@@ -1,0 +1,4 @@
+interface:
+  display_name: "Devpilot: Flow review"
+  short_description: "Find bugs and gaps in one flow, end to end"
+  default_prompt: "Use $devpilot-flow-review-gaps on: [flow to review]"

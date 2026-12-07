@@ -14,6 +14,7 @@ Small skills that each do one step of the task → PR workflow. Run any of them 
 | `/devpilot-pr-comments-fix` | Fixes PR comments and drafts a reply for each | Saved PR comments |
 | `/devpilot-pr-verify-comments` | Fresh agent checks that each fix answers its comment | Saved comment fixes |
 | `/devpilot-explain-short-text <question>` | How a flow works, very short and simple: what it does, the steps, key files, where to change it; no diagram | — |
+| `/devpilot-flow-review-gaps <flow>` | Fresh-agent review of one whole flow (not a diff) for bugs and gaps, as a short numbered list | Saved flow, else asks which flow |
 
 ## Shared state
 
@@ -26,6 +27,7 @@ Each step saves its result in the target repository under `.devpilot/<branch>/`,
 ├── flow.html            # /devpilot-explain-flow-diagram  (the page to open)
 ├── flow.md              # /devpilot-explain-flow-diagram  (text version)
 ├── test-scenarios.md    # /devpilot-testcase-list
+├── flow-review.md       # /devpilot-flow-review-gaps
 ├── review.md            # /devpilot-change-review-summary  (full)
 ├── review-short.md      # /devpilot-change-review-summary
 ├── fixes.md             # /devpilot-change-review-fix
