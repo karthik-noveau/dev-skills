@@ -40,17 +40,19 @@ Spot-check each finding against the code. Drop any that do not hold up, and say 
 
 ## 4. Short summary
 
-Group by severity, most severe first, one numbered line per issue:
+One table, one row per issue, most severe first:
 
-```
-1. 🔴 path/file.ts:42 — Expired token not checked → API returns 500 for logged-out users → check expiry before use
-2. 🟡 path/api.ts:88 — No retry on network failure → upload fails on a flaky connection → wrap in retry(3)
-3. ⚪ path/utils.ts:12 — Unused import → remove
-```
+| # | Sev | Type | Where | Issue | Impact | Proposed fix |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 🔴 | Bug | `auth.ts:42` | Expired token is not checked | Logged-out users get a 500 | Check expiry before use and return 401 |
+| 2 | 🟡 | Gap | `api.ts:88` | No retry on a network failure | Upload fails on a flaky connection | Wrap the call in retry(3) |
+| 3 | ⚪ | Nit | `utils.ts:12` | Unused import | — | Remove it |
 
-- 🔴 must fix (Blocker/Required), 🟡 should fix (Suggested with real impact), ⚪ nit.
-- Pattern: **location — problem → impact → fix**, in plain words. Keep each line under about 25 words and merge duplicates.
-- Number every line, so the user can say "fix 2 and 4".
+- Sev: 🔴 must fix (Blocker/Required), 🟡 should fix (Suggested with real impact), ⚪ nit.
+- Type is one of Bug, Gap, Security, Untested, Nit.
+- Issue includes the trigger. Each cell is a short, plain phrase, under about 12 words, with no line breaks. Merge duplicates.
+- The proposed fix names what to change and where.
+- Number every row, so the user can say "fix 2 and 4".
 
 End with one line: `🔴 n · 🟡 n · ⚪ n — checks: lint ✅ tests ✅ types ❌`, then the next step (usually `devpilot-change-review-fix`).
 

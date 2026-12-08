@@ -25,13 +25,16 @@ Verifier instructions:
 
 ## Output
 
-Save to `.devpilot/<branch>/verify-fixes.md` and show it:
+Save to `.devpilot/<branch>/verify-fixes.md` and show it as one table, original findings first (by number), then new issues:
 
-```
-✅ 1 auth.ts:42 — expiry now checked; test added
-⚠️ 2 api.ts:88 — retry added but not for timeouts
-❌ 3 utils.ts:12 — import still present
-🆕 api.ts:95 — retry loop never stops on 4xx → stop on non-retryable status
-```
+| # | Result | Where | Issue | Verdict | Proposed fix |
+| --- | --- | --- | --- | --- | --- |
+| 1 | ✅ | `auth.ts:42` | Expired token not checked | Expiry now checked; test added | — |
+| 2 | ⚠️ | `api.ts:88` | No retry on network failure | Retry added, but not for timeouts | Retry on timeout too |
+| 3 | ❌ | `utils.ts:12` | Unused import | Import still present | Remove it |
+| N1 | 🆕 | `api.ts:95` | Retry loop never stops on a 4xx | New bug from the fix | Stop on non-retryable status |
+
+- Result: ✅ fixed, ⚠️ partly fixed, ❌ not fixed, 🆕 new issue from the fixes (numbered N1, N2…).
+- Each cell is a short, plain phrase with no line breaks.
 
 End with one line: `✅ n · ⚠️ n · ❌ n · 🆕 n — checks: …`. If anything is not ✅, suggest `devpilot-change-review-fix` for those items.

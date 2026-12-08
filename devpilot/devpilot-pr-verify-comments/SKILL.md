@@ -25,12 +25,15 @@ Give the 💬 reasons to the verifier only after it has judged the code.
 
 ## Output
 
-Save to `.devpilot/<branch>/verify-comments.md` and show it:
+Save to `.devpilot/<branch>/verify-comments.md` and show it as one table, reviewer comments first (by number), then new issues:
 
-```
-✅ 1 @alice scan.ts:42 — lock added, test covers double run
-⚠️ 2 @bob api.ts:10 — renamed, but old name still used in docs
-🆕 scan.ts:50 — lock never released on error → release in finally
-```
+| # | Result | Reviewer | Where | Comment | Verdict | Proposed fix |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | ✅ | alice | `scan.ts:42` | Scan can run twice | Lock added; test covers a double run | — |
+| 2 | ⚠️ | bob | `api.ts:10` | Unclear name | Renamed, but the old name is still in the docs | Update the docs |
+| N1 | 🆕 | — | `scan.ts:50` | Lock never released on error | New bug from the fix | Release it in finally |
+
+- Result: ✅ answered, ⚠️ partly, ❌ not answered, 💬 not changed on purpose (reason sound or not), 🆕 new issue from the fixes.
+- Each cell is a short, plain phrase with no line breaks.
 
 End with one line of counts. If everything is ✅, say the PR is ready for the reviewers' re-review (never merge). Otherwise suggest `devpilot-pr-comments-fix` for the open items.

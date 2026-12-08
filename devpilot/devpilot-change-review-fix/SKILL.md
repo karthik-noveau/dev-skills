@@ -29,8 +29,8 @@ Commit locally, for example `fix: address review findings`. Do not push.
 
 Save `.devpilot/<branch>/fixes.md` with the commit before and after (`base..head`) at the top and one row per finding:
 
-| # | Finding | Status | What changed | Test |
-| --- | --- | --- | --- | --- |
+| # | Sev | Where | Issue | Status | Fix made | Test |
+| --- | --- | --- | --- | --- | --- | --- |
 
 Status: ✅ fixed, ⏭ skipped (with the reason), or ➖ no change needed.
 

@@ -28,20 +28,18 @@ For each thread, read the code it points at. Decide what the reviewer actually w
 
 ## 3. Output
 
-```
-📝 To do (n)
-1. 🔴 @alice · scan.ts:42 — Means: the scan can run twice at once → Do: add a lock or skip when running
-2. 🟡 @bob · api.ts:10 — Means: name is unclear → Do: rename to fetchScanStatus
+One table, one row per open comment, grouped by status (To do, then Discuss, then Done) and most severe first within each:
 
-💬 Discuss (n)
-3. @alice · db.ts:5 — Asks whether we need a migration → Reply: no, the field is optional (explain)
+| # | Status | Sev | Reviewer | Where | Comment means | Proposed fix / reply |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 📝 To do | 🔴 | alice | `scan.ts:42` | The scan can run twice at once | Add a lock, or skip when a scan is running |
+| 2 | 📝 To do | 🟡 | bob | `api.ts:10` | The name is unclear | Rename to fetchScanStatus |
+| 3 | 💬 Discuss | — | alice | `db.ts:5` | Asks whether we need a migration | Reply: no, the field is optional |
+| 4 | ✅ Done | — | bob | `ui.tsx:30` | Fixed in a1b2c3, not resolved yet | Reply and resolve |
 
-✅ Done, not resolved yet (n)
-4. @bob · ui.tsx:30 — fixed in a1b2c3 → reply and resolve
-```
-
-- 🔴 bug, security, or data issue · 🟡 should change · ⚪ nit or style.
-- Keep each line short and in plain words. Do not copy the reviewer's paragraph.
+- Write reviewer names without `@` in the table, so nobody is notified by accident when it is pasted.
+- Sev: 🔴 bug, security, or data issue · 🟡 should change · ⚪ nit or style.
+- Each cell is a short, plain phrase with no line breaks. Do not copy the reviewer's paragraph.
 - Leave out threads that are resolved and already answered.
 
 End with one line of counts, then suggest `devpilot-pr-comments-fix`.
