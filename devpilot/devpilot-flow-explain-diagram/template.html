@@ -353,7 +353,7 @@ function seq(items){return `<div class="flow">${items.map((it,i)=>{const prev=it
   return link+item(it)}).join("")}</div>`}
 
 document.getElementById("legend").innerHTML=Object.entries(LAYERS).map(([k,v])=>`<span data-l="${k}"><i></i>${v}</span>`).join("");
-document.getElementById("phaseNav").innerHTML=PHASES.map(([id,l,t])=>`<a href="#${id}"><b>${l}</b>${t}</a>`).join("")+`<a href="#qa"><b>?</b>Q&amp;A</a>`;
+document.getElementById("phaseNav").innerHTML=PHASES.map(([id,l,t])=>`<a href="#${id}"><b>${l}</b>${t}</a>`).join("")+(QA.length?`<a href="#qa"><b>?</b>Q&amp;A</a>`:"");if(!QA.length)document.getElementById("qa").hidden=true;
 const canvas=document.getElementById("canvas");
 canvas.style.minWidth=cols(FLOW)*U+"px";
 canvas.innerHTML=seq(FLOW);
@@ -426,7 +426,7 @@ function openStep(id,from){const s=N[id];if(!s)return;current=id;if(from)opener=
   const rel=qOf(id);
   document.getElementById("shBody").innerHTML=`<div><div class="sf-head"><h4>How this step runs</h4><div class="zoom" role="group" aria-label="Flow size"><button type="button" data-sz="fit">Fit width</button><button type="button" data-sz="full">Actual size</button></div></div><div class="sf-wrap" id="sfWrap">${steps}</div></div>
    <div class="side">
-    <div><h4>Runs on</h4><p style="margin:0">${esc(s.run||"")}</p></div>
+    ${s.run?`<div><h4>Runs on</h4><p style="margin:0">${esc(s.run)}</p></div>`:""}
     ${s.tech&&s.tech.length?`<div><h4>Technology</h4><div class="techs">${s.tech.map(t=>`<code>${esc(t)}</code>`).join("")}</div></div>`:""}
     ${rel.length?`<div><h4>Questions about this step</h4><div class="rel">${rel.map(q=>`<button type="button" data-q="${QA.indexOf(q)}">${q.q}</button>`).join("")}</div></div>`:""}
    </div>`;

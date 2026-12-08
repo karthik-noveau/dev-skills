@@ -5,7 +5,7 @@ Small skills that each do one step of the task → PR workflow. Run any of them 
 | Command | Step | Input when no argument is given |
 | --- | --- | --- |
 | `/devpilot-flow-suite <task>` | Runs every step below in order, pausing at two approval points | — |
-| `/devpilot-flow-explain-diagram` | Interactive flow diagram page of the complete flow | Task text, ticket, or the current diff |
+| `/devpilot-flow-explain-diagram [simple\|detailed]` | Interactive flow diagram page: simple (main steps at a glance) or detailed (every branch, step details, Q&A; the default) | Task text, ticket, or the current diff |
 | `/devpilot-flow-explain-simple <question>` | How a flow works, very short and simple: what it does, the steps, key files, where to change it; no diagram | — |
 | `/devpilot-flow-review-gaps <flow>` | Fresh-agent review of one whole flow (not a diff) for bugs and gaps, as a short numbered list | Saved flow, else asks which flow |
 | `/devpilot-flow-testcase-list` | Test cases covering happy, edge, and error paths | Saved flow, else the task or diff |
@@ -26,6 +26,8 @@ Each step saves its result in the target repository under `.devpilot/<branch>/`,
 ├── flow-data.js         # /devpilot-flow-explain-diagram  (source data)
 ├── flow.html            # /devpilot-flow-explain-diagram  (the page to open)
 ├── flow.md              # /devpilot-flow-explain-diagram  (text version)
+├── flow-simple-data.js  # /devpilot-flow-explain-diagram simple  (source data)
+├── flow-simple.html     # /devpilot-flow-explain-diagram simple  (the page to open)
 ├── test-scenarios.md    # /devpilot-flow-testcase-list
 ├── flow-review.md       # /devpilot-flow-review-gaps
 ├── review.md            # /devpilot-change-review-summary  (full)
@@ -45,7 +47,8 @@ A step that finds no saved input works from the code, branch, or PR directly. Th
 
 - `template.html` is the fixed page.
 - `render.mjs` checks a data file and renders it: `node render.mjs flow-data.js flow.html`.
-- `example-data.js` is a full example that draws this workflow.
+- `example-data.js` is a full detailed example that draws this workflow.
+- `example-simple-data.js` draws the same workflow in simple mode.
 - Live example of a finished page: https://devpilot-explain-flow-diagram.netlify.app
 
 ## Rules every step follows
