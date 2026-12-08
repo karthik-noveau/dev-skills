@@ -1,0 +1,4 @@
+interface:
+  display_name: "Devpilot: Mock flow test"
+  short_description: "Mock a flow's outside services and test it end to end"
+  default_prompt: "Use $devpilot-flow-mock-test on: [flow to mock]"

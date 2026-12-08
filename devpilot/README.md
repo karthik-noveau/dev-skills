@@ -9,6 +9,7 @@ Small skills that each do one step of the task → PR workflow. Run any of them 
 | `/devpilot-flow-explain-simple <question>` | How a flow works, very short and simple: what it does, the steps, key files, where to change it; no diagram | — |
 | `/devpilot-flow-review-gaps <flow>` | Fresh-agent review of one whole flow (not a diff) for bugs and gaps, as a short numbered list | Saved flow, else asks which flow |
 | `/devpilot-flow-testcase-list` | Test cases covering happy, edge, and error paths | Saved flow, else the task or diff |
+| `/devpilot-flow-mock-test [--serve] <flow>` | Mocks every outside service of one flow and tests it end to end, one test per scenario; `--serve` runs the app on the mocks | Saved flow and test cases |
 | `/devpilot-change-review-summary` | Fresh-agent code review, shown as a short numbered 🔴 🟡 ⚪ list (also summarises a pasted or PR review) | Current branch vs. its base, plus uncommitted work |
 | `/devpilot-change-review-fix` | Fixes the review findings and re-runs checks | Saved review |
 | `/devpilot-change-verify-fixes` | Fresh agent checks that every fix is correct and nothing new broke | Saved review + fix diff |
@@ -30,6 +31,7 @@ Each step saves its result in the target repository under `.devpilot/<branch>/`,
 ├── flow-simple.html     # /devpilot-flow-explain-diagram simple  (the page to open)
 ├── test-scenarios.md    # /devpilot-flow-testcase-list
 ├── flow-review.md       # /devpilot-flow-review-gaps
+├── mock-test.md         # /devpilot-flow-mock-test
 ├── review.md            # /devpilot-change-review-summary  (full)
 ├── review-short.md      # /devpilot-change-review-summary
 ├── fixes.md             # /devpilot-change-review-fix
