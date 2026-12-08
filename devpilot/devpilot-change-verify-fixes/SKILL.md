@@ -1,7 +1,7 @@
 ---
 name: devpilot-change-verify-fixes
 argument-hint: "[issue numbers or all]"
-description: Verify review fixes in a fresh session - a new subagent checks each original finding against the fix diff, confirms it is really fixed, and looks for anything the fixes broke. Use when asked to "verify the fixes", "review the fixed errors", "check my fixes in a new session", or after devpilot-change-review-fix.
+description: Fresh-agent check that each review fix really works and nothing new broke. Use for "verify the fixes" or after devpilot-change-review-fix.
 ---
 
 # Verify Fixes
@@ -17,11 +17,11 @@ If there are no findings to check against, say so, and run **devpilot-change-rev
 
 ## Spawn the verifier
 
-Start a fresh reviewer that has none of this conversation: in Claude Code, the Agent tool (general-purpose subagent); in Codex, a spawned sub-agent. If neither is available, tell the user to run this skill in a new session, and stop. Give it the repository path, the fix range, and the list of original findings (location, trigger, expected behaviour) **without** the fixer's notes on how each was fixed.
+Start a fresh reviewer that has none of this conversation: in Claude Code, the Agent tool (general-purpose subagent); in Codex, a spawned sub-agent. If neither is available, tell the user to run this skill in a new session, and stop. Give it the repository path, the fix range, and the list of original findings (location, trigger, expected behaviour) **without** the fixer's notes on how each was fixed. Use a smaller, cheaper model for this agent when the CLI allows it (in Claude Code, `model: sonnet`): checking known items is narrower work than a full review.
 
 Verifier instructions:
 
-> For each finding: read the current code and the fix diff, then decide whether the trigger still causes the problem. Where practical, prove it with a focused test or check. Give a verdict: ✅ fixed, ⚠️ partly fixed (what is still missing), or ❌ not fixed (why). Then review the fix diff itself for new bugs, regressions, or broken tests, using the same bar as a normal code review: concrete trigger, consequence, file:line. Run the project's lint, type, and test commands and report the results. Do not edit any files.
+> For each finding: read the current code and the fix diff, then decide whether the trigger still causes the problem. Where practical, prove it with a focused test or check. Give a verdict: ✅ fixed, ⚠️ partly fixed (what is still missing), or ❌ not fixed (why). Then review the fix diff itself for new bugs, regressions, or broken tests, using the same bar as a normal code review: concrete trigger, consequence, file:line. Read only the fix diff and the files it touches. Run lint and types on those files and the tests for the touched modules; report only failures and counts. Return only the verdict table and the checks. Do not edit any files.
 
 ## Output
 

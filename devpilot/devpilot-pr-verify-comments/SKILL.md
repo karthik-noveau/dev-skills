@@ -1,7 +1,7 @@
 ---
 name: devpilot-pr-verify-comments
 argument-hint: "[PR number]"
-description: Verify PR comment fixes in a fresh session - a new subagent pairs each reviewer comment with the code change and decides whether the fix really answers it, and checks the fixes for new bugs. Use when asked to "verify the comment fixes", "review the fixed comments", "check comments in a new session", or after devpilot-pr-comments-fix.
+description: Fresh-agent check that each PR comment fix answers the reviewer and breaks nothing. Use for "verify the comment fixes" or after devpilot-pr-comments-fix.
 ---
 
 # Verify Comments
@@ -15,11 +15,11 @@ Check with fresh eyes that each reviewer would accept the fix.
 
 ## Spawn the verifier
 
-Start a fresh reviewer that has none of this conversation: in Claude Code, the Agent tool (general-purpose subagent); in Codex, a spawned sub-agent. If neither is available, tell the user to run this skill in a new session, and stop. Give it the repository path, the fix range, and each comment's **original reviewer text** and file:line. Do not give it the fixer's notes or draft replies.
+Start a fresh reviewer that has none of this conversation: in Claude Code, the Agent tool (general-purpose subagent); in Codex, a spawned sub-agent. If neither is available, tell the user to run this skill in a new session, and stop. Give it the repository path, the fix range, and each comment's **original reviewer text** and file:line. Do not give it the fixer's notes or draft replies. Use a smaller, cheaper model for this agent when the CLI allows it (in Claude Code, `model: sonnet`): checking known items is narrower work than a full review.
 
 Verifier instructions:
 
-> For each reviewer comment, read the current code and the fix diff. Decide whether the change does what the reviewer asked: ✅ answered, ⚠️ partly (what is missing), ❌ not answered (why), or 💬 not changed on purpose (judge whether the stated reason is sound; the reason is given separately). Then check the fix diff for new bugs or broken tests, with file:line, trigger, and consequence. Run the project's lint, type, and test commands. Do not edit any files.
+> For each reviewer comment, read the current code and the fix diff. Decide whether the change does what the reviewer asked: ✅ answered, ⚠️ partly (what is missing), ❌ not answered (why), or 💬 not changed on purpose (judge whether the stated reason is sound; the reason is given separately). Then check the fix diff for new bugs or broken tests, with file:line, trigger, and consequence. Read only the fix diff and the files it touches. Run lint and types on those files and the tests for the touched modules; report only failures and counts. Return only the verdict table and the checks. Do not edit any files.
 
 Give the 💬 reasons to the verifier only after it has judged the code.
 

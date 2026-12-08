@@ -4,7 +4,7 @@ Small skills that each do one step of the task → PR workflow. Run any of them 
 
 | Command | Step | Input when no argument is given |
 | --- | --- | --- |
-| `/devpilot-flow-suite <task>` | Runs every step below in order, pausing at two approval points | — |
+| `/devpilot-flow-suite [--quick] <task>` | Runs every step below in order, pausing at two approval points; `--quick` skips the diagram and test-case steps for small fixes | — |
 | `/devpilot-flow-explain-diagram [simple\|detailed]` | Interactive flow diagram page: simple (main steps at a glance) or detailed (every branch, step details, Q&A; the default) | Task text, ticket, or the current diff |
 | `/devpilot-flow-explain-simple <question>` | How a flow works, very short and simple: what it does, the steps, key files, where to change it; no diagram | — |
 | `/devpilot-flow-review-gaps <flow>` | Fresh-agent review of one whole flow (not a diff) for bugs and gaps, as a short numbered list | Saved flow, else asks which flow |
@@ -55,6 +55,7 @@ A step that finds no saved input works from the code, branch, or PR directly. Th
 
 - **Fresh session** means a new subagent given only the diff, files, and goal: never the author's reasoning or conclusions.
 - Short output: one line per item, with a file:line, plain words, and the fix.
+- Low token use: steps hand each other `.devpilot/` files, not pasted code; checks run only on what changed and show only failures; verify agents read only the fix diff and use a cheaper model where the CLI allows.
 - Never merge a PR. Push, open a PR, or post PR replies only after the user says so.
 - Do not commit `.devpilot/`.
 

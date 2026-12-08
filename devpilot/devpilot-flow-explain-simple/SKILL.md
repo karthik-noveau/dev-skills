@@ -1,7 +1,7 @@
 ---
 name: devpilot-flow-explain-simple
 argument-hint: "[what to explain]"
-description: Explain how a flow or part of a codebase works in a very short, simple answer anyone can follow in under a minute - what it does, how it runs step by step, and where to change it - with no diagram. Use when asked "how does X work", "where is X handled", "explain this flow quickly", or to understand code before changing it.
+description: Explain how a flow or part of the code works in a short, plain answer with file:line steps and where to change it; no diagram. Use for "how does X work" or "where is X handled".
 ---
 
 # Code Explain
@@ -14,7 +14,7 @@ Take the flow from the argument ("login", "the scan", a file, a PR number). With
 
 ## 2. Read the real code
 
-Start where the flow begins (a button, route, command, or job) and follow the calls to where it ends (saved data, an external service, or the reply). Read the code; never guess from names. For a big search, use a search subagent if your CLI has one, and keep only its conclusion.
+Start where the flow begins (a button, route, command, or job) and follow the calls to where it ends (saved data, an external service, or the reply). Read the code; never guess from names. Search for the entry point first (grep for the route, button text, or command) and read only the functions on the path, not whole files. For a big search, use a search subagent if your CLI has one, and keep only its conclusion.
 
 ## 3. Answer in this shape
 

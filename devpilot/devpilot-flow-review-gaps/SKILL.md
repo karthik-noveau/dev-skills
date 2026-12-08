@@ -1,7 +1,7 @@
 ---
 name: devpilot-flow-review-gaps
 argument-hint: "[flow to review]"
-description: Review one specific flow end to end in a fresh session - a new subagent traces the real code from entry point to end state and finds bugs and gaps - missing error handling, unhandled branches, races, missing checks, dead ends, and behaviour that does not match the intent - then shows them as a short numbered list. Works on existing code, not only a diff. Use when asked to "review the login flow", "find gaps in the scan flow", "check this flow for bugs", or "what is missing in X".
+description: Fresh-agent review of one whole flow in existing code (not a diff) for bugs and gaps, shown as an issue and proposed-fix table. Use for "review the login flow" or "find gaps in X".
 ---
 
 # Flow Review: Gaps and Bugs
@@ -34,7 +34,7 @@ Reviewer instructions:
 > - **Mismatch**: behaviour that differs from the expected behaviour you were given.
 > - **Untested**: an important path with no test.
 >
-> Report only problems you can point to in the code, each with a concrete trigger and what the user or system sees. No style notes, no speculation. For each finding give: severity (Blocker / Required / Suggested), type (bug / gap / mismatch / untested), file:line, the trigger, what goes wrong, and the smallest fix. Also give the traced path as a short numbered list of steps with file:line. Do not edit any files.
+> Report only problems you can point to in the code, each with a concrete trigger and what the user or system sees. No style notes, no speculation. For each finding give: severity (Blocker / Required / Suggested), type (bug / gap / mismatch / untested), file:line, the trigger, what goes wrong, and the smallest fix. Also give the traced path as a short numbered list of steps with file:line. Read only the code on the flow's path, not whole unrelated files. Return only the path, the findings, and the checks you ran; do not restate the code. Do not edit any files.
 
 Spot-check each finding against the code. Drop any that do not hold up, and say that you dropped them. Save the full report to `.devpilot/<branch>/flow-review.md`, with the flow name and the commit at the top (create the folder and add `.devpilot/` to `.git/info/exclude` when missing).
 

@@ -1,7 +1,7 @@
 ---
 name: devpilot-pr-comments-fix
 argument-hint: "[comment numbers or all]"
-description: Fix the open review comments on the current PR - all of them, or the numbers the user picks - test each fix, commit locally, and draft a short reply per comment; push and post replies only after the user approves. Use when asked to "fix the PR comments", "fix comments 1 and 2", or after devpilot-pr-comments-summary.
+description: Fix PR review comments (all, or the numbers picked), commit locally, and draft a reply per comment; push and post only after approval. Use for "fix the PR comments" or after devpilot-pr-comments-summary.
 ---
 
 # Fix Comments
@@ -20,7 +20,7 @@ For each selected comment:
 2. Make the change the reviewer asked for. If the request is wrong or conflicts with the task, do not change the code. Draft a reply that explains why, and mark the comment 💬.
 3. Add or update a test when behaviour changes.
 
-Run the project's lint, type, and test scripts. Commit locally, for example `fix: address PR review comments`.
+Run only the checks that cover the change: lint and types on the changed files, and the tests for the touched modules (the full suite only if the project has no way to narrow it). Show only failures and a pass/fail count, never full logs. Commit locally, for example `fix: address PR review comments`.
 
 ## Draft replies
 

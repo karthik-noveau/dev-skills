@@ -1,7 +1,7 @@
 ---
 name: devpilot-flow-explain-diagram
 argument-hint: "[simple|detailed] [flow, task or PR]"
-description: Draw the flow of a task, ticket, or existing change as an interactive flow diagram page, in two variants - simple (the main steps and decisions at a glance) or detailed (the default - phases, step boxes coloured by layer, decision diamonds, parallel lanes, loops, a detail sheet per step, search, and Q&A - rendered from a data file with this skill's template. Use when asked for a flow diagram, "draw the flow", "show the complete flow", "a simple flow diagram", or before building a feature.
+description: Draw a flow as an interactive diagram page, simple (main steps at a glance) or detailed (every branch, step details, Q&A). Use for "draw the flow", "flow diagram", or before building a feature.
 ---
 
 # Flow Diagram
@@ -14,7 +14,7 @@ This skill's folder holds:
 
 | File | Use |
 | --- | --- |
-| `template.html` | The page: layout, styles, theme, zoom, detail sheet, search, Q&A. Never edit it per diagram. |
+| `template.html` | The page: layout, styles, theme, zoom, detail sheet, search, Q&A. Never read or edit it; `render.mjs` uses it. |
 | `render.mjs` | Checks a data file and writes the page: `node render.mjs <flow-data.js> <out.html>` |
 | `example-data.js` | A complete **detailed** example (the dev task workflow). Read it before writing detailed data. |
 | `example-simple-data.js` | The same workflow as a **simple** example. Read it before writing simple data. |
@@ -34,6 +34,8 @@ The first word of the argument picks it: `simple` or `detailed`. With neither, u
 | Per step | `t`, `s`, and 0–2 one-line `steps` | `run`, `io`, `tech`, `steps` with code and cases, `fail` |
 | Q&A | None (`TOPICS = {}`, `QA = []`; the page hides the section) | 3–8 entries |
 | Files | `flow-simple-data.js`, `flow-simple.html` | `flow-data.js`, `flow.html`, `flow.md` |
+
+Read only the example for your variant, and never `template.html` or `render.mjs`. Write the data file in one go; when the render reports errors, fix only the lines it names.
 
 Everything below applies to both. Where a rule says "every", simple mode applies it only to the steps it draws.
 

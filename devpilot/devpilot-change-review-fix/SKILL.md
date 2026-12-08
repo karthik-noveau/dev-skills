@@ -1,7 +1,7 @@
 ---
 name: devpilot-change-review-fix
 argument-hint: "[issue numbers or all]"
-description: Fix the findings from a code review - all of them, or only the numbers or severities the user picks - then re-run checks and record what changed per finding. Use when asked to "fix the review", "fix 1 and 3", "fix the red ones", or after devpilot-change-review-summary.
+description: Fix code review findings (all, or the numbers or severities picked), re-run checks, and record each fix. Use for "fix the review", "fix 1 and 3", or after devpilot-change-review-summary.
 ---
 
 # Fix Review
@@ -21,7 +21,7 @@ For each selected finding:
 3. Add or update a test that fails before the fix and passes after, when the behaviour can be tested.
 4. Keep unrelated code and the user's other changes untouched.
 
-Then run the project's lint, type, and test scripts. If a check fails because of the fix, fix it. If it failed before your change, note it as pre-existing.
+Then check the fix. Run only the checks that cover the change: lint and types on the changed files, and the tests for the touched modules (the full suite only if the project has no way to narrow it). Show only failures and a pass/fail count, never full logs. If a check fails because of the fix, fix it. If it failed before your change, note it as pre-existing.
 
 Commit locally, for example `fix: address review findings`. Do not push.
 

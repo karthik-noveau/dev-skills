@@ -1,7 +1,7 @@
 ---
 name: devpilot-change-review-summary
 argument-hint: "[PR number or branch]"
-description: Review code changes in a fresh session - a new subagent that sees only the diff, the code, and the goal, never the author's reasoning - then show the findings as a short, simple numbered list with severity, file:line, the problem in plain words, why it matters, and the fix. Also turns an existing review (pasted text, /code-review output, or a PR's review) into that list. Use when asked for a fresh review, an unbiased review, "review my changes", "review PR 123", or "summarise the review".
+description: Fresh-agent review of the current changes or a PR, shown as an issue and proposed-fix table; also turns a pasted or PR review into that table. Use for "review my changes", "review PR 123", or "summarise the review".
 ---
 
 # Code Change Review + Summary
@@ -34,7 +34,7 @@ Do not include your own view of the code, earlier findings, or what you think is
 
 Reviewer instructions:
 
-> Review this change for real defects: correctness, edge cases, compatibility with callers, auth and data scoping, async and state races, error handling, security, and missing tests for required behaviour. Read the surrounding code, callers, and tests, not just the diff. Run the project's relevant lint, type, and test commands. Report only problems the change introduces or exposes, each with a concrete trigger and consequence. Do not report style issues that tooling enforces, or speculation. For each finding give: severity (Blocker / Required / Suggested), file:line, the trigger, what goes wrong, and the smallest fix. Also list the checks you ran and their results. Do not edit any files.
+> Review this change for real defects: correctness, edge cases, compatibility with callers, auth and data scoping, async and state races, error handling, security, and missing tests for required behaviour. Read the surrounding code, callers, and tests, not just the diff. Run lint and types on the changed files and the tests for the touched modules; report only failures and counts. Report only problems the change introduces or exposes, each with a concrete trigger and consequence. Do not report style issues that tooling enforces, or speculation. For each finding give: severity (Blocker / Required / Suggested), file:line, the trigger, what goes wrong, and the smallest fix. Also list the checks you ran and their results. Return only the findings and checks; do not restate the code or the diff. Do not edit any files.
 
 Spot-check each finding against the code. Drop any that do not hold up, and say that you dropped them. Save the full report to `.devpilot/<branch>/review.md`, with the reviewed commit at the top.
 
